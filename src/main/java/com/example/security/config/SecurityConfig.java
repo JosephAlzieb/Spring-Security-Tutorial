@@ -1,5 +1,6 @@
 package com.example.security.config;
 
+import com.example.security.filter.IpExclusionFilter;
 import com.example.security.filter.JwtAuthorizationFilter;
 import com.example.security.filter.LoggingFilter;
 import com.example.security.filter.RequestTimingFilter;
@@ -21,11 +22,13 @@ public class SecurityConfig {
     private final JwtAuthorizationFilter jwtFilter;
     private final LoggingFilter loggingFilter;
     private final RequestTimingFilter timingFilter;
+    private final IpExclusionFilter ipExclusionFilter;
 
-    public SecurityConfig(JwtAuthorizationFilter jwtFilter, LoggingFilter loggingFilter, RequestTimingFilter timingFilter) {
+    public SecurityConfig(JwtAuthorizationFilter jwtFilter, LoggingFilter loggingFilter, RequestTimingFilter timingFilter, IpExclusionFilter ipExclusionFilter) {
         this.jwtFilter = jwtFilter;
         this.loggingFilter = loggingFilter;
         this.timingFilter = timingFilter;
+        this.ipExclusionFilter = ipExclusionFilter;
     }
 
     @Bean
@@ -46,6 +49,7 @@ public class SecurityConfig {
                 .addFilterBefore(loggingFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(timingFilter, LoggingFilter.class)
                 .addFilterAfter(jwtFilter, RequestTimingFilter.class)
+                .addFilterBefore(ipExclusionFilter, JwtAuthorizationFilter.class) // vor JWT
                 .build();
     }
 

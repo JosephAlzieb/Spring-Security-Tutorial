@@ -16,3 +16,10 @@ spring:
 logging:
   level:
     org.springframework.security: DEBUG
+
+app:
+  security:
+    excluded-ips:
+      - "127.0.0.1"
+      - "192.168.1.100"
+
